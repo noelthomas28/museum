@@ -2,18 +2,104 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' blob: data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="theme-color" content="#27405f">
 <title>The Museum</title>
-<style>
-  html, body { height: 100%; margin: 0; }
-  body { display: grid; place-content: center; text-align: center; background: #20352f; color: #f3efe4; font: 18px/1.5 Georgia, serif; padding: 24px; }
-  h1 { font-size: 40px; font-weight: 400; margin: 0 0 8px; }
-  p { margin: 0; }
-</style>
+<meta name="description" content="Entry by finishing the sentence.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,400;0,600;0,700;1,400&family=Marcellus&display=swap">
+<link rel="stylesheet" href="css/museum.css">
 </head>
 <body>
-  <h1>The Museum</h1>
-  <p>Opening soon.</p>
+
+<main id="door">
+  <svg class="front" viewBox="280 30 640 730" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+    <defs>
+      <linearGradient id="dusk" gradientUnits="userSpaceOnUse" x1="0" y1="-120" x2="0" y2="700"><stop offset="0" stop-color="#27405f"/><stop offset=".55" stop-color="#7c7f98"/><stop offset="1" stop-color="#efb184"/></linearGradient>
+      <linearGradient id="stone" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#eadcc0"/><stop offset="1" stop-color="#cdb994"/></linearGradient>
+      <linearGradient id="shaft" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d8c6a2"/><stop offset=".3" stop-color="#f4e9d0"/><stop offset="1" stop-color="#a8926b"/></linearGradient>
+      <linearGradient id="within" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9b8"/><stop offset="1" stop-color="#e8a85a"/></linearGradient>
+      <linearGradient id="linen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf7ee"/><stop offset="1" stop-color="#d9d1c1"/></linearGradient>
+      <radialGradient id="glow"><stop offset="0" stop-color="#ffdf9a" stop-opacity=".9"/><stop offset="1" stop-color="#ffdf9a" stop-opacity="0"/></radialGradient>
+      <g id="column">
+        <rect x="-27" y="292" width="54" height="13" fill="#efe3c9"/><rect x="-23" y="305" width="46" height="9" fill="#bda981"/>
+        <path d="M-19 314h38l3 292h-44z" fill="url(#shaft)"/>
+        <path d="M-11 316l-2 288M-3 316l-1 288M5 316l1 288M13 316l2 288" stroke="#a08a63" stroke-opacity=".5" stroke-width="2" fill="none"/>
+        <rect x="-25" y="604" width="50" height="9" fill="#e0d0ae"/><rect x="-30" y="613" width="60" height="11" fill="#c4b088"/>
+      </g>
+      <g id="cypress"><path d="M0 640C-34 560-26 420 0 330c26 90 34 230 0 310z" fill="#1f3a3a"/><path d="M0 640C10 560 18 430 0 330c26 90 34 230 0 310z" fill="#162c2e"/></g>
+    </defs>
+    <rect x="-1800" y="-1400" width="4800" height="2160" fill="url(#dusk)"/>
+    <path d="M-1800 590C-1300 470-900 610-420 540S140 500 380 514s300-10 430 4 500-40 900 40 900-80 1290 0v202h-4800z" fill="#5f6480" opacity=".55"/>
+    <use href="#cypress" x="-160"/><use href="#cypress" x="-330" y="20"/><use href="#cypress" x="1360"/><use href="#cypress" x="1530" y="20"/>
+    <use href="#cypress" x="120"/><use href="#cypress" x="196" y="24"/><use href="#cypress" x="1080"/><use href="#cypress" x="1004" y="24"/><use href="#cypress" x="30" y="10"/><use href="#cypress" x="1168" y="14"/>
+    <rect x="262" y="290" width="676" height="334" fill="#b9a57e"/>
+    <path d="M262 290h676v26H262z" fill="#8f7b57" opacity=".55"/>
+    <path d="M226 208L600 62l374 146z" fill="url(#stone)"/><path d="M286 200L600 80l314 120z" fill="#b7a27a"/>
+    <path d="M226 208h748v-10H226z" fill="#f3e8d0"/>
+    <g fill="#efe2c6" transform="translate(600 154)">
+      <path d="M-30-34c0-14 60-14 60 0v34h-60z"/><path d="M-46-14c0-10 16-10 16 0v18h60v-18c0-10 16-10 16 0v40h-92z" fill="#f7edd8"/><path d="M-40 26h9v12h-9zM31 26h9v12h-9z" fill="#d8c7a2"/><path d="M-30 4h60v5h-60z" fill="#c9b58c"/>
+    </g>
+    <rect x="240" y="208" width="720" height="84" fill="url(#stone)"/><rect x="240" y="284" width="720" height="8" fill="#a8926b"/>
+    <text id="carved" x="600" y="250" text-anchor="middle" class="carving" font-size="46"></text>
+    <text x="600" y="282" text-anchor="middle" class="carving" font-size="19" letter-spacing="13">MUSEUM</text>
+    <use href="#column" x="300"/><use href="#column" x="424"/><use href="#column" x="776"/><use href="#column" x="900"/>
+    <rect x="482" y="330" width="236" height="294" fill="#e2d3b2"/><rect x="482" y="330" width="236" height="12" fill="#f6ecd6"/>
+    <rect x="502" y="352" width="196" height="272" fill="url(#within)"/>
+    <g class="inside"><path d="M502 624l52-60h92l52 60z" fill="#a8652f"/><rect x="566" y="420" width="68" height="86" fill="#a4742a"/><rect x="573" y="427" width="54" height="72" fill="#23443a"/></g>
+    <g class="leaf left"><rect x="502" y="352" width="98" height="272" fill="#234a44"/><path d="M514 366h74v104h-74zM514 484h74v124h-74z" fill="#1a3a36"/><path d="M518 370h66v96h-66zM518 488h66v116h-66z" fill="#2c5a52"/><circle cx="589" cy="490" r="5" fill="#e8c56c"/></g>
+    <g class="leaf right"><rect x="600" y="352" width="98" height="272" fill="#234a44"/><path d="M612 366h74v104h-74zM612 484h74v124h-74z" fill="#1a3a36"/><path d="M616 370h66v96h-66zM616 488h66v116h-66z" fill="#2c5a52"/><circle cx="611" cy="490" r="5" fill="#e8c56c"/></g>
+    <circle cx="462" cy="420" r="60" fill="url(#glow)"/><circle cx="738" cy="420" r="60" fill="url(#glow)"/>
+    <g fill="#3a3024"><path d="M454 404h16l4 30h-24zM458 396h8v8h-8z"/><path d="M730 404h16l4 30h-24zM734 396h8v8h-8z"/></g><g fill="#ffeab5"><path d="M457 408h10l2 22h-14z"/><path d="M733 408h10l2 22h-14z"/></g>
+    <g><path d="M226 624h748v20H226z" fill="#e6d7b6"/><path d="M226 640h748v6H226z" fill="#a08b64"/><path d="M196 646h808v22H196z" fill="#dccba8"/><path d="M196 664h808v6H196z" fill="#978159"/><path d="M162 670h876v24H162z" fill="#d2c09a"/><path d="M162 690h876v6H162z" fill="#8c774f"/></g>
+    <rect x="-1800" y="696" width="4800" height="70" fill="#2e3148"/><path d="M430 696h340l70 64H360z" fill="#f0b77f" opacity=".2"/>
+    <g class="sheet"><g transform="translate(0 28) scale(1 .865)">
+      <path d="M326 204c90-8 180 4 274-2s190-6 274 2c6 22 2 44 8 62-22 8-40-6-62 0s-40 10-62 2-44 4-66 2-42-10-64-2-40 6-62 0-42 8-64 2-44-8-64 0-38 4-58-2-42 10-62 0c4-20 2-42 8-64z" fill="url(#linen)"/>
+      <path d="M368 204c-3 24 6 40-8 64 14-6 22-30 8-64zM432 203c4 24-4 42 6 66 6-24 8-44-6-66zM506 202c-4 24 4 44-8 66 16-10 20-42 8-66zM582 202c4 22-4 44 4 64 8-20 8-46-4-64zM654 202c-4 22 4 44-6 66 14-12 18-46 6-66zM726 202c4 22-2 44 6 66 8-20 6-46-6-66zM800 203c-4 22 4 42-6 66 14-14 18-44 6-66z" fill="#b9af9b" opacity=".6"/>
+    </g></g>
+  </svg>
+
+  <form id="entry">
+    <label for="answer">When you are bored of one subject, you should&hellip;</label>
+    <div class="ask">
+      <input id="answer" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="go" maxlength="120" aria-describedby="reply" placeholder="Finish the sentence">
+      <button>Come in</button>
+    </div>
+    <p id="reply" role="status">Admission is free to anyone who has heard the rest.</p>
+  </form>
+</main>
+
+<div id="rooms" hidden>
+  <header>
+    <h1 id="name"></h1>
+    <button id="wallview" hidden>See the whole wall</button>
+  </header>
+
+  <section id="gallery" aria-label="Gallery">
+    <ol id="wall" tabindex="0" aria-label="The collection, in the order it was hung"></ol>
+    <button class="step back" aria-label="Previous painting"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button>
+    <button class="step on" aria-label="Next painting"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button>
+  </section>
+
+  <nav aria-label="Rooms">
+    <a href="#gallery">Gallery</a>
+  </nav>
+</div>
+
+<dialog id="salon" aria-labelledby="salon-title">
+  <div class="salon-top">
+    <h2 id="salon-title">The whole wall</h2>
+    <input id="salon-find" type="search" placeholder="Find a quote" aria-label="Find a quote">
+    <button id="salon-close">Close</button>
+  </div>
+  <ul id="salon-wall"></ul>
+  <p id="salon-none" hidden>He hasn't said anything like that yet.</p>
+</dialog>
+
+<noscript><p style="padding:24px;text-align:center">The museum needs JavaScript to unlock its doors.</p></noscript>
+<script type="module" src="js/museum.js"></script>
 </body>
 </html>
