@@ -23,7 +23,7 @@ export function openGame(works, artist) {
     ask();
   }
   function show(...nodes) {
-    $('case').replaceChildren(...nodes);
+    $('case').replaceChildren(...nodes.filter(Boolean));
     if (!calm()) $('case').animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'cubic-bezier(.22,1,.36,1)' });
   }
   function ask() {
@@ -54,7 +54,7 @@ export function openGame(works, artist) {
     const his = round.filter((q) => q.his).length;
     show(
       el('p', { class: 'by' }, `${score} of ${ROUND} correct`),
-      el('p', { class: 'line' }, rank),
+      el('p', { class: 'line rank' }, rank),
       el('p', {}, line),
       his ? null : el('p', {}, 'None of those were his. He would like you to know he agrees with most of them.'),
       el('div', { class: 'guess' }, again));
