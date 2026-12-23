@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' blob: data:; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#23443a">
+<title>Curator's desk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,400;0,600;0,700;1,400&family=Marcellus&display=swap">
+<link rel="stylesheet" href="css/museum.css">
+<link rel="stylesheet" href="css/desk.css">
+</head>
+<body class="desk">
+<header>
+  <h1>Curator's desk</h1>
+  <a href="./">Back to the museum</a>
+</header>
+
+<p id="shut" hidden>The desk is behind the museum's front door. <a href="./">Finish the sentence first</a>, then come back.</p>
+
+<main hidden>
+  <section id="pass" hidden aria-labelledby="pass-title">
+    <h2 id="pass-title">First, you need a staff pass</h2>
+    <p>This is a one-time step for each phone or computer you add quotes from. The pass is a GitHub token that can change this museum and nothing else. It lasts a year.</p>
+    <ol>
+      <li><a id="pass-link" target="_blank" rel="noopener" href="https://github.com/settings/personal-access-tokens/new?name=museum&amp;description=Hanging+quotes&amp;target_name=noelthomas28&amp;expires_in=366&amp;contents=write">Open GitHub's token page</a> and sign in.</li>
+      <li>Under <b>Repository access</b>, choose <b>Only select repositories</b> and pick <b>museum</b>.</li>
+      <li>Under <b>Permissions</b>, check that <b>Contents</b> says <b>Read and write</b>. It should be filled in already.</li>
+      <li>Press <b>Generate token</b>, copy it, and paste it here.</li>
+    </ol>
+    <form id="pass-form">
+      <label for="token">Your token</label>
+      <input id="token" type="password" autocomplete="off" spellcheck="false" autocapitalize="none">
+      <button class="primary">Check my pass</button>
+      <p class="says" role="status"></p>
+    </form>
+  </section>
+
+  <form id="work" novalidate>
+    <div id="easel">
+      <div class="picture"><span class="frame gilt"><canvas id="canvas" role="img" aria-label="The painting so far"></canvas></span></div>
+      <p id="piece"></p>
+      <button type="button" class="plain" id="again">Paint it differently</button>
+    </div>
+    <div id="fields">
+      <h2 id="work-title">Hang a new quote</h2>
+      <label for="quote">What he said</label>
+      <textarea id="quote" rows="3" maxlength="600" placeholder="Exactly the way he says it"></textarea>
+      <label for="reality">What he actually does <span>(on the back of the painting)</span></label>
+      <textarea id="reality" rows="2" maxlength="400"></textarea>
+      <div class="pair">
+        <div><label for="when">When <span>(optional)</span></label><input id="when" type="text" maxlength="80" placeholder="Last Sunday"></div>
+        <div><label for="where">Where, or to whom <span>(optional)</span></label><input id="where" type="text" maxlength="80" placeholder="In the car, to everyone"></div>
+      </div>
+      <label for="note">Curator's note <span>(optional)</span></label>
+      <textarea id="note" rows="2" maxlength="400" placeholder="A straight-faced sentence about the work"></textarea>
+      <div class="do">
+        <button class="primary" id="hang">Hang it</button>
+        <button type="button" class="plain" id="cancel" hidden>Stop editing</button>
+      </div>
+      <p class="says" id="work-says" role="status"></p>
+    </div>
+  </form>
+
+  <section aria-labelledby="hung-title">
+    <h2 id="hung-title">On the wall</h2>
+    <ul id="hung"></ul>
+  </section>
+
+  <form id="life">
+    <h2>His biography</h2>
+    <label for="biography">Hangs beside the portrait. Leave an empty line between paragraphs.</label>
+    <textarea id="biography" rows="7" maxlength="3000"></textarea>
+    <button class="primary">Save the biography</button>
+    <p class="says" role="status"></p>
+  </form>
+
+  <section aria-labelledby="keep-title">
+    <h2 id="keep-title">For safekeeping</h2>
+    <p>Every past version is kept on GitHub. You can also download the quotes as an ordinary text file, readable without the museum.</p>
+    <button class="plain" id="copy">Download all the quotes</button>
+    <button class="plain" id="drop" hidden>Remove the pass from this device</button>
+  </section>
+</main>
+
+<dialog id="sure" aria-labelledby="sure-title">
+  <h2 id="sure-title">Take this down?</h2>
+  <p id="sure-quote"></p>
+  <div class="do"><button class="primary" id="sure-yes">Take it down</button><button class="plain" id="sure-no">Leave it up</button></div>
+</dialog>
+<script type="module" src="js/desk.js"></script>
+</body>
+</html>
