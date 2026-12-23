@@ -1,6 +1,9 @@
 import { keyFor, openWithKey, normalise } from './vault.js';
 import { loadVault, savedKey, remember, forget, calm, el } from './visit.js';
 import { look, paint } from './paintings.js';
+import { offer } from './postcard.js';
+import { openAdvice } from './advice.js';
+import { openGame } from './game.js';
 
 const $ = (id) => document.getElementById(id);
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -67,13 +70,24 @@ async function reveal(collection) {
 
 /* ---------- the rooms ---------- */
 
+const drawings = {};
+// Portraits are shown as pictures, never as live markup.
+const portrait = (name) => drawings[name] || null;
+
 function enter(collection) {
-  const { artist } = collection;
+  const { artist, works } = collection;
+  for (const [name, svg] of Object.entries(collection.portraits || {})) drawings[name] = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
+  const send = (work) => offer(work, artist, portrait('stamp'));
+  if (portrait('advice')) { $('adviser').src = portrait('advice'); $('adviser').alt = `${artist.name}, one finger raised, about to help.`; }
+  if (portrait('bust')) { $('thinker').src = portrait('bust'); $('thinker').alt = `Marble bust of ${artist.name}.`; }
+  $('game-title').textContent = `${artist.name} or a famous philosopher?`;
+  openAdvice(works, send);
+  openGame(works, artist);
   document.title = `The ${artist.name} Museum`;
   $('name').textContent = document.title;
   $('door').hidden = true;
   $('rooms').hidden = false;
-  hang(collection);
+  hang(collection, send);
   addEventListener('hashchange', show);
   show();
 }
@@ -95,7 +109,7 @@ const RESERVED = [
 const isNew = (w) => w.added && Date.now() - new Date(w.added + 'T00:00') < 14 * 864e5;
 const sizeOf = (quote) => (quote.length > 110 ? 'long' : quote.length < 32 ? 'short' : '');
 
-function hang({ artist, works }) {
+function hang({ artist, works, biography }, send) {
   const wall = $('wall');
   const bays = works.map((w) => {
     const l = look(w.quote, w.style);
@@ -129,11 +143,22 @@ function hang({ artist, works }) {
         el('h2', {}, `\u201c${w.quote}\u201d`),
         el('p', { class: 'by' }, `${facts}. ${l.title}.`),
         w.note && el('p', {}, w.note),
-        el('div', { class: 'acts' }, turn)));
+        el('div', { class: 'acts' }, turn, el('button', { type: 'button', onclick: () => send(w) }, 'Send as postcard'))));
     li.wall = l.wall;
     li.canvas = canvas;
     return li;
   });
+  if (portrait('resting')) {
+    const li = el('li', { class: 'bay entrance' }, el('span', { class: 'lamp' }),
+      el('div', { class: 'hang' }, el('div', { class: 'picture' }, el('span', { class: 'frame gilt' },
+        el('img', { src: portrait('resting'), alt: `Portrait of ${artist.name} in an armchair, hands folded and eyes closed, beside a stack of books he is not studying.` })))),
+      el('div', { class: 'plaque' },
+        el('h2', {}, 'The artist, resting'),
+        ...(biography || '').split(/\n\s*\n/).filter((t) => t.trim()).map((t) => el('p', {}, t.trim())),
+        el('p', { class: 'by on' }, 'The collection continues to the right.')));
+    li.wall = '#5a2230';
+    bays.unshift(li);
+  }
   for (let i = 0; i < Math.max(1, 3 - works.length); i++) {
     const [title, line] = RESERVED[i];
     const li = el('li', { class: 'bay empty' }, el('span', { class: 'lamp' }),
@@ -155,6 +180,7 @@ function hang({ artist, works }) {
     else if (!isIntersecting && canvas.done) { canvas.width = canvas.height = 0; canvas.done = false; }
   }), { root: wall, rootMargin: '0px 250%' });
   let at = 0;
+  $('gallery').style.setProperty('--wall', bays[0].wall);
   const [back, on] = document.querySelectorAll('.step');
   const facing = new IntersectionObserver((es) => es.forEach((e) => {
     if (!e.isIntersecting) return;

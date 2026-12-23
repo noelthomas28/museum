@@ -8,6 +8,14 @@
 <meta name="theme-color" content="#27405f">
 <title>The Museum</title>
 <meta name="description" content="Entry by finishing the sentence.">
+<meta property="og:title" content="The Museum">
+<meta property="og:description" content="Entry by finishing the sentence.">
+<meta property="og:image" content="https://noelthomas28.github.io/museum/assets/preview.png">
+<meta property="og:url" content="https://noelthomas28.github.io/museum/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="apple-mobile-web-app-title" content="The Museum">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,400;0,600;0,700;1,400&family=Marcellus&display=swap">
@@ -84,8 +92,34 @@
     <button class="step on" aria-label="Next painting"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button>
   </section>
 
+  <section id="advice" aria-label="Advice desk" hidden>
+    <div class="booth">
+      <p class="sign">Asked what was easy, the philosopher Thales said, &ldquo;To advise another.&rdquo;</p>
+      <img id="adviser" alt="">
+    </div>
+    <div class="counter">
+      <form id="ask">
+        <label for="question">What do you need advice about?</label>
+        <div class="ask">
+          <input id="question" type="text" maxlength="160" autocomplete="off" enterkeyhint="go" placeholder="Should I change jobs?">
+          <button>Ask him</button>
+        </div>
+        <p id="ask-says" role="status"></p>
+      </form>
+      <div id="slip" role="status" hidden></div>
+    </div>
+  </section>
+
+  <section id="game" aria-label="Who said it?" hidden>
+    <img id="thinker" alt="">
+    <h2 id="game-title"></h2>
+    <div id="case" aria-live="polite"></div>
+  </section>
+
   <nav aria-label="Rooms">
     <a href="#gallery">Gallery</a>
+    <a href="#advice">Advice desk</a>
+    <a href="#game">Who said it?</a>
   </nav>
 </div>
 
@@ -97,6 +131,16 @@
   </div>
   <ul id="salon-wall"></ul>
   <p id="salon-none" hidden>He hasn't said anything like that yet.</p>
+</dialog>
+
+<dialog id="card" aria-label="Postcard">
+  <img id="card-image" alt="" width="1080" height="1350">
+  <p id="card-says" role="status"></p>
+  <div class="card-do">
+    <button id="card-send" class="primary" hidden>Send it</button>
+    <a id="card-save" class="plain" download="postcard.jpg">Save the picture</a>
+    <button id="card-close" class="plain">Close</button>
+  </div>
 </dialog>
 
 <noscript><p style="padding:24px;text-align:center">The museum needs JavaScript to unlock its doors.</p></noscript>
