@@ -7,6 +7,8 @@ import { look, paint, kinds } from './paintings.js';
 const $ = (id) => document.getElementById(id);
 const LOCAL = location.hostname === 'localhost';
 const REPO = (LOCAL ? '/api' : 'https://api.github.com') + '/repos/noelthomas28/museum';
+// Without this, GitHub would put the account's real email address on every public save.
+const committer = { name: 'noelthomas28', email: '36309082+noelthomas28@users.noreply.github.com' };
 const FILE = REPO + '/contents/data/collection.json';
 const store = {
   get: (k) => { try { return localStorage.getItem('museum.' + k); } catch { return null; } },
@@ -37,7 +39,7 @@ async function change(message, edit) {
     const vault = JSON.parse(fromBase64Text(content));
     const latest = await openWithKey(vault, key);
     edit(latest);
-    const body = JSON.stringify({ message, sha, content: toBase64Text(JSON.stringify(await reseal(vault, key, latest)) + '\n') });
+    const body = JSON.stringify({ message, sha, committer, content: toBase64Text(JSON.stringify(await reseal(vault, key, latest)) + '\n') });
     const put = await github(FILE, { method: 'PUT', body });
     if (put.ok) { collection = latest; list(); return; }
     if (put.status !== 409 && put.status !== 422) break;
