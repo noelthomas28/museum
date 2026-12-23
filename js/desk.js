@@ -23,7 +23,7 @@ async function github(url, options = {}) {
   try {
     res = await fetch(url, { cache: 'no-store', ...options, headers: { Authorization: 'Bearer ' + (options.token || store.get('token')), Accept: 'application/vnd.github+json' } });
   } catch { throw new Trouble("There's no connection. Your draft is safe on this device, so try again when you have signal."); }
-  if (res.status === 401) throw new Trouble('GitHub doesn't recognise this pass. It may have expired, or been cut short when it was copied.');
+  if (res.status === 401) throw new Trouble("GitHub doesn't recognise this pass. It may have expired, or been cut short when it was copied.");
   if (res.status === 403 || res.status === 404) throw new Trouble("This pass can't change the museum. Check that it covers the museum repository, with Contents set to Read and write.");
   return res;
 }
@@ -70,7 +70,7 @@ $('pass-form').addEventListener('submit', (e) => {
   e.preventDefault();
   const token = $('token').value.trim(), node = e.target.querySelector('.says');
   if (!token) { says(node, 'Paste the token first.', true); $('token').focus(); return; }
-  run(node, e.target.querySelector('button'), 'Checking', async () => {
+  run(node, e.target.querySelector('button'), 'Checking\u2026', async () => {
     const res = await github(REPO, { token });
     if (!(await res.json()).permissions?.push) throw new Trouble("This pass can look but not touch. Set Contents to Read and write, then make it again.");
     store.set('token', token);
@@ -126,7 +126,7 @@ $('work').addEventListener('submit', (e) => {
   if (!w.quote) { says($('work-says'), 'He has to say something first.', true); $('quote').focus(); return; }
   w.style = style;
   const id = editing;
-  run($('work-says'), $('hang'), id ? 'Saving' : 'Hanging', async () => {
+  run($('work-says'), $('hang'), id ? 'Saving\u2026' : 'Hanging\u2026', async () => {
     const made = { id: crypto.randomUUID().slice(0, 8), added: today() };
     await change(id ? 'Rehang a work' : 'Hang a new work', (c) => {
       const at = c.works.findIndex((x) => x.id === id);
@@ -156,7 +156,7 @@ function ask(w) {
   $('sure-no').onclick = () => $('sure').close();
   $('sure-yes').onclick = () => {
     $('sure').close();
-    run($('work-says'), $('hang'), 'Taking it down', async () => {
+    run($('work-says'), $('hang'), 'Taking it down\u2026', async () => {
       await change('Take down a work', (c) => { c.works = c.works.filter((x) => x.id !== w.id); });
       if (editing === w.id) edit(null);
       return 'Taken down.';
@@ -169,11 +169,13 @@ function ask(w) {
 $('life').addEventListener('submit', (e) => {
   e.preventDefault();
   const text = $('biography').value.trim();
-  run(e.target.querySelector('.says'), e.target.querySelector('button'), 'Saving', async () => {
+  run(e.target.querySelector('.says'), e.target.querySelector('button'), 'Saving\u2026', async () => {
     await change('Update the wall text', (c) => { c.biography = text; });
     return 'Saved. Visitors will see it within about ten minutes, often sooner.';
   });
 });
+// Quotes keep a draft; the biography doesn't, so warn before losing changes to it.
+addEventListener('beforeunload', (e) => { if (collection && $('biography').value.trim() !== (collection.biography || '').trim()) e.preventDefault(); });
 $('copy').onclick = () => {
   const text = collection.works.map((w) => [`"${w.quote}"`, [w.when, w.where].filter(Boolean).join('. '), w.note, w.reality && 'What he actually does: ' + w.reality].filter(Boolean).join('\n')).join('\n\n');
   const a = el('a', { href: URL.createObjectURL(new Blob([`${collection.artist.name}: collected sayings\n\n${text}\n`], { type: 'text/plain' })), download: 'collected sayings.txt' });

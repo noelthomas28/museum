@@ -196,10 +196,10 @@ function hang({ artist, works, biography }, send) {
   on.onclick = () => go(at + 1);
   addEventListener('keydown', (e) => {
     if ($('gallery').hidden || $('salon').open || e.altKey || e.metaKey || e.ctrlKey || /INPUT|TEXTAREA/.test(e.target.tagName)) return;
-    if (e.key === 'ArrowRight') { e.preventDefault(); go(at + 1); }
-    if (e.key === 'ArrowLeft') { e.preventDefault(); go(at - 1); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(at + 1, e.repeat && 'auto'); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(at - 1, e.repeat && 'auto'); }
   });
-  salon(works, (w) => go(bays.findIndex((b) => b.id === 'work-' + w.id), 'auto'));
+  salon(works, (w) => { location.hash = 'gallery'; show(); go(bays.findIndex((b) => b.id === 'work-' + w.id), 'auto'); });
 }
 
 function salon(works, goTo) {
