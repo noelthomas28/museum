@@ -16,3 +16,4 @@ To edit or remove: `git pull`, `node tools/collection.mjs open`, change `private
 - The four portraits are drawn by `private/portraits/make.mjs`. After changing them, run it, then `seal`.
 - The tone is a real museum taking itself completely seriously. Affectionate, never mean.
 - Paintings are fixed by the quote and its `style` code. Changing how `js/paintings.js` draws changes pictures already on the wall.
+- Anything saved through GitHub's API must name the no-reply `committer`, as `js/desk.js` does. Otherwise GitHub publishes the account's real email address.
