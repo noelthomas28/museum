@@ -2,7 +2,7 @@
 // one true copy; private/ only holds a readable working copy and is never published.
 //
 //   node tools/collection.mjs open     unlock into private/collection.json
-//   node tools/collection.mjs seal     lock private/collection.json (and portraits) again
+//   node tools/collection.mjs seal     lock private/collection.json and private/portraits/ again
 //   node tools/collection.mjs add '{"quote":"...","when":"...","note":"...","reality":"..."}'
 //
 // Always `git pull` first: quotes may have been added from the phone.
@@ -14,6 +14,7 @@ const at = (p) => new URL('../' + p, import.meta.url);
 const read = async (p) => JSON.parse(await readFile(at(p), 'utf8'));
 const write = (p, v, gap) => writeFile(at(p), JSON.stringify(v, null, gap) + '\n');
 const [command, arg] = process.argv.slice(2);
+const TYPES = { svg: 'image/svg+xml', webp: 'image/webp', png: 'image/png', jpg: 'image/jpeg' };
 
 async function key(vault) {
   if (existsSync(at('private/key.txt'))) return (await readFile(at('private/key.txt'), 'utf8')).trim();
@@ -29,12 +30,7 @@ async function open() {
   return contents;
 }
 async function seal(contents) {
-  contents.portraits ||= {};
-  if (existsSync(at('private/portraits'))) {
-    for (const f of await readdir(at('private/portraits'))) {
-      if (f.endsWith('.svg')) contents.portraits[f.slice(0, -4)] = await readFile(at('private/portraits/' + f), 'utf8');
-    }
-  }
+  delete contents.portraits; // they have their own file
   if (existsSync(at('data/collection.json'))) {
     const vault = await read('data/collection.json');
     await write('data/collection.json', await reseal(vault, await key(vault), contents));
@@ -44,7 +40,24 @@ async function seal(contents) {
     await write('data/collection.json', made.vault);
   }
   await write('private/collection.json', contents, 2);
-  console.log(`Sealed ${contents.works.length} quote(s), ${Object.keys(contents.portraits).length} portrait(s).`);
+  console.log(`Sealed ${contents.works.length} quote(s), ${await sealPortraits()}.`);
+}
+// The portraits are locked with the same key but kept apart, so that saving a quote from a
+// phone never has to carry them, and data/collection.json stays under GitHub's 1 MB limit.
+async function sealPortraits() {
+  if (!existsSync(at('private/portraits'))) return 'portraits left as they were';
+  const portraits = {};
+  for (const f of (await readdir(at('private/portraits'))).sort()) {
+    const [name, ext] = f.split('.');
+    if (TYPES[ext]) portraits[name] = { type: TYPES[ext], data: (await readFile(at('private/portraits/' + f))).toString('base64') };
+  }
+  const k = await key(await read('data/collection.json')), count = Object.keys(portraits).length;
+  if (existsSync(at('data/portraits.json'))) {
+    const hung = await openWithKey(await read('data/portraits.json'), k);
+    if (JSON.stringify(hung) === JSON.stringify(portraits)) return `${count} portrait(s) unchanged`;
+  }
+  await write('data/portraits.json', await reseal({ v: 1 }, k, portraits));
+  return `${count} portrait(s) rehung`;
 }
 
 if (command === 'open') console.log(`Opened ${(await open()).works.length} quote(s) into private/collection.json`);

@@ -37,6 +37,7 @@ $('entry').addEventListener('submit', async (e) => {
     if (key) {
       const collection = await openWithKey(vault, key);
       remember(key);
+      portraits(key);
       await reveal(collection);
       return;
     }
@@ -70,16 +71,32 @@ async function reveal(collection) {
 
 /* ---------- the rooms ---------- */
 
-const drawings = {};
-// Portraits are shown as pictures, never as live markup.
-const portrait = (name) => drawings[name] || null;
+// Portraits come in their own locked file and are hung when they arrive, so the quotes
+// never wait for them. They are shown as pictures, never as live markup.
+const hung = {};
+async function portraits(key) {
+  try {
+    const res = await fetch('data/portraits.json', { cache: 'no-cache' });
+    for (const [name, { type, data }] of Object.entries(await openWithKey(await res.json(), key))) {
+      hung[name] = URL.createObjectURL(new Blob([Uint8Array.from(atob(data), (c) => c.charCodeAt(0))], { type }));
+    }
+    hangPortraits();
+  } catch { /* the museum opens without them */ }
+}
+function hangPortraits() {
+  for (const img of document.querySelectorAll('img[data-portrait]')) {
+    const src = hung[img.dataset.portrait];
+    if (!src) continue;
+    if (img.src !== src) img.src = src;
+    img.alt = img.dataset.alt || ''; // his name may arrive after the picture does
+  }
+}
 
 function enter(collection) {
   const { artist, works } = collection;
-  for (const [name, svg] of Object.entries(collection.portraits || {})) drawings[name] = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
-  const send = (work) => offer(work, artist, portrait('stamp'));
-  if (portrait('advice')) { $('adviser').src = portrait('advice'); $('adviser').alt = `${artist.name}, one finger raised, about to help.`; }
-  if (portrait('bust')) { $('thinker').src = portrait('bust'); $('thinker').alt = `Marble bust of ${artist.name}.`; }
+  const send = (work) => offer(work, artist, hung.stamp);
+  $('adviser').dataset.alt = `${artist.name}, one finger raised, about to help.`;
+  $('thinker').dataset.alt = `Marble bust of ${artist.name}.`;
   $('game-title').textContent = `${artist.name} or a famous philosopher?`;
   openAdvice(works, send);
   openGame(works, artist);
@@ -88,6 +105,7 @@ function enter(collection) {
   $('door').hidden = true;
   $('rooms').hidden = false;
   hang(collection, send);
+  hangPortraits();
   addEventListener('hashchange', show);
   show();
 }
@@ -148,17 +166,15 @@ function hang({ artist, works, biography }, send) {
     li.canvas = canvas;
     return li;
   });
-  if (portrait('resting')) {
-    const li = el('li', { class: 'bay entrance' }, el('span', { class: 'lamp' }),
-      el('div', { class: 'hang' }, el('div', { class: 'picture' }, el('span', { class: 'frame gilt' },
-        el('img', { src: portrait('resting'), alt: `Portrait of ${artist.name} in an armchair, hands folded and eyes closed, beside a stack of books he is not studying.` })))),
-      el('div', { class: 'plaque' },
-        el('h2', {}, 'The artist, resting'),
-        ...(biography || '').split(/\n\s*\n/).filter((t) => t.trim()).map((t) => el('p', {}, t.trim())),
-        el('p', { class: 'by on' }, 'The collection continues to the right.')));
-    li.wall = '#5a2230';
-    bays.unshift(li);
-  }
+  const entrance = el('li', { class: 'bay entrance' }, el('span', { class: 'lamp' }),
+    el('div', { class: 'hang' }, el('div', { class: 'picture' }, el('span', { class: 'frame gilt' },
+      el('img', { alt: '', 'data-portrait': 'resting', 'data-alt': `Portrait of ${artist.name} in an armchair, hands folded and eyes closed, beside a stack of books he is not studying.` })))),
+    el('div', { class: 'plaque' },
+      el('h2', {}, 'The artist, resting'),
+      ...(biography || '').split(/\n\s*\n/).filter((t) => t.trim()).map((t) => el('p', {}, t.trim())),
+      el('p', { class: 'by on' }, 'The collection continues to the right.')));
+  entrance.wall = '#5a2230';
+  bays.unshift(entrance);
   for (let i = 0; i < Math.max(1, 3 - works.length); i++) {
     const [title, line] = RESERVED[i];
     const li = el('li', { class: 'bay empty' }, el('span', { class: 'lamp' }),
@@ -235,6 +251,7 @@ function salon(works, goTo) {
 const key = savedKey();
 if (key) {
   $('door').style.visibility = 'hidden';
+  portraits(key);
   try {
     vault = await loadVault();
     enter(await openWithKey(vault, key));

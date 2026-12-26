@@ -31,8 +31,8 @@ export async function draw(work, artist, stampUrl) {
   do {
     size -= 2;
     ctx.font = `${size}px Marcellus, Georgia, serif`;
-    lines = wrap(ctx, words, 700);
-  } while (size > 22 && (lines.length * size * 1.2 > room || lines.some((x) => ctx.measureText(x).width > 700)));
+    lines = wrap(ctx, words, 660);
+  } while (size > 22 && (lines.length * size * 1.2 > room || lines.some((x) => ctx.measureText(x).width > 660)));
   ctx.fillStyle = INK;
   ctx.textBaseline = 'top';
   lines.forEach((x, i) => ctx.fillText(x, 60, top + i * size * 1.2));
